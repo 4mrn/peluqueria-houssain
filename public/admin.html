@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Peluqueria Houssain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="/" class="logo"><span class="logo__icon">&#9997;</span><span class="logo__text">Admin Houssain</span></a>
+      <nav class="nav" id="nav">
+        <ul class="nav__list">
+          <li><a href="/" class="nav__link">Volver a la web</a></li>
+          <li><a href="/admin" class="nav__link nav__link--active">Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero" style="min-height:35vh;">
+    <div class="container page-hero__content">
+      <div class="section-tag">Admin</div>
+      <h1 class="page-hero__title">Panel de <span class="accent">Gestion</span></h1>
+      <p class="page-hero__subtitle">Administra las citas de Peluqueria Houssain</p>
+    </div>
+  </section>
+
+  <section class="section-padding bg-dark">
+    <div class="container">
+      <!-- Login -->
+      <div id="loginSection" style="max-width:400px;margin:0 auto;text-align:center;">
+        <div style="border:1px solid var(--border);padding:48px 32px;">
+          <i class="fas fa-lock" style="font-size:2rem;color:var(--gold);margin-bottom:16px;"></i>
+          <h2 style="margin-bottom:20px;">Acceso Administrador</h2>
+          <div class="form-group">
+            <label for="tokenInput">Token de acceso</label>
+            <input type="password" id="tokenInput" placeholder="Introduce el token" style="text-align:center;">
+          </div>
+          <button class="btn btn--primary btn--full" id="loginBtn">Acceder</button>
+          <p style="color:var(--text-dim);font-size:0.8rem;margin-top:12px;">El token se configura en el archivo .env</p>
+        </div>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="adminDashboard" style="display:none;">
+        <div class="stats__grid" style="margin-bottom:48px;" id="adminStats">
+          <div class="stats__item"><div class="stats__number" id="adminTotal">-</div><div class="stats__label">Total Citas</div></div>
+          <div class="stats__item"><div class="stats__number" id="adminHoy">-</div><div class="stats__label">Citas Hoy</div></div>
+          <div class="stats__item"><div class="stats__number" id="adminClientes">-</div><div class="stats__label">Clientes</div></div>
+          <div class="stats__item"><div class="stats__number" id="adminPendientes">-</div><div class="stats__label">Pendientes</div></div>
+        </div>
+
+        <div class="admin__controls" style="display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:40px;">
+          <input type="date" id="adminDate" style="padding:12px 18px;background:rgba(255,255,255,0.02);border:1px solid rgba(232,228,223,0.08);color:var(--text);font-family:var(--font-sans);">
+          <select id="adminStatus" style="padding:12px 18px;background:rgba(255,255,255,0.02);border:1px solid rgba(232,228,223,0.08);color:var(--text);font-family:var(--font-sans);">
+            <option value="">Todas</option>
+            <option value="pendiente">Pendientes</option>
+            <option value="confirmada">Confirmadas</option>
+            <option value="cancelada">Canceladas</option>
+          </select>
+          <button class="btn btn--primary btn--sm" id="refreshBtn"><i class="fas fa-sync-alt"></i> Actualizar</button>
+          <button class="btn btn--outline btn--sm" id="logoutBtn">Cerrar Sesion</button>
+        </div>
+
+        <div id="citasContainer">
+          <div style="text-align:center;color:var(--text-dim);padding:40px;">
+            <i class="fas fa-spinner fa-spin" style="font-size:2rem;color:var(--gold);"></i>
+            <p style="margin-top:12px;">Cargando citas...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__copy">&copy; 2026 Peluqueria Houssain - Panel de Administracion</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/main.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

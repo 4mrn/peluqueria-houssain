@@ -1,0 +1,82 @@
+# GUIA DE INSTALACION Y USO
+# Peluqueria Houssain - Sistema de Reservas
+
+## 1. INICIAR EL SERVIDOR (local)
+
+Abre una terminal y ejecuta:
+
+  cd C:\Users\amron\Documents\peluqueria-houssain
+  npm start
+
+Luego abre el navegador en:
+  http://localhost:3000
+
+## 2. PANEL DE ADMIN
+
+  http://localhost:3000/admin
+
+  Token por defecto: admin123
+  (se configura en el archivo .env)
+
+## 3. CONFIGURAR EMAIL (para notificaciones)
+
+Edita el archivo .env con tus datos de Gmail:
+  - MAIL_USER: tu correo@gmail.com
+  - MAIL_PASS: contraseña de aplicacion de Google
+  - MAIL_TO: donde quieres recibir los avisos
+
+## 4. SUBIR A PRODUCCION (online con dominio)
+
+### OPCION A: Railways.app (recomendada - facil)
+  1. Crea cuenta en https://railway.app
+  2. Conecta tu GitHub
+  3. Sube el proyecto a GitHub:
+     git init
+     git add .
+     git commit -m "Peluqueria Houssain"
+     gh repo create peluqueria-houssain --public --push
+  4. En Railway: "New Project" -> "Deploy from GitHub repo"
+  5. Añade las variables de entorno (MAIL_HOST, MAIL_USER, etc.)
+  6. Railway te da una URL tipo: https://peluqueria-houssain.up.railway.app
+
+### OPCION B: Render.com
+  1. Crea cuenta en https://render.com
+  2. "New Web Service" -> conecta tu repositorio
+  3. Build Command: npm install
+  4. Start Command: node server.js
+  5. Añade variables de entorno
+
+### OPCION C: VPS (DigitalOcean, AWS, etc.)
+  1. Instala Node.js 18+ en el servidor
+  2. Sube los archivos por SCP o git
+  3. npm install
+  4. node server.js
+  5. Usa PM2 para mantenerlo vivo:
+     npm install -g pm2
+     pm2 start server.js --name "houssain"
+  6. Configura Nginx como proxy inverso
+
+## 5. DOMINIO PERSONALIZADO
+
+  Compra un dominio (ej: peluqueriahoussain.com) en:
+  - https://domains.google
+  - https://namecheap.com
+  - https://godaddy.com
+
+  Luego configura el DNS apuntando a tu servidor/hosting.
+
+## 6. RUTAS DE LA WEB
+
+  /              -> Inicio
+  /servicios     -> Servicios y precios
+  /galeria       -> Galeria de trabajos
+  /reservar      -> Reservar cita online
+  /contacto      -> Contacto y ubicacion
+  /admin         -> Panel de gestion (protegido con token)
+
+## 7. API
+
+  GET  /api/horarios?date=2026-05-20&barber=Houssain  -> Horarios disponibles
+  POST /api/reservar                                   -> Crear una cita
+  GET  /api/citas                                      -> Ver citas (admin)
+  GET  /api/stats                                      -> Estadisticas
